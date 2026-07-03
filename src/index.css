@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f0ebe3;
+  --color-blush: #f2d7d9;
+  --color-blush-dark: #e8b4b8;
+  --color-lavender: #d5c6e0;
+  --color-lavender-dark: #c4aed4;
+  --color-sage: #c8dbbe;
+  --color-sage-dark: #a8c99a;
+  --color-peach: #f7d9c4;
+  --color-peach-dark: #f0bfa0;
+  --color-sky: #c5dde9;
+  --color-sky-dark: #a5c8da;
+  --color-sand: #e8dfd5;
+  --color-mist: #e8e8ec;
+  --color-text: #4a4a5a;
+  --color-text-light: #7a7a8e;
+  --color-text-lighter: #a0a0b4;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-lavender) var(--color-cream);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Soft animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slide-left 0.8s ease-out forwards;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* Soft shadows */
+.shadow-soft {
+  box-shadow: 0 2px 15px rgba(74, 74, 90, 0.06);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 8px 30px rgba(74, 74, 90, 0.08);
+}
+
+.shadow-soft-xl {
+  box-shadow: 0 15px 50px rgba(74, 74, 90, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #b084cc, #d4a0a0, #a0c4b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Soft gradient backgrounds */
+.bg-soft-gradient {
+  background: linear-gradient(135deg, var(--color-cream), var(--color-cream-dark));
+}
+
+.bg-hero-gradient {
+  background: linear-gradient(160deg, var(--color-cream) 0%, var(--color-blush) 30%, var(--color-lavender) 60%, var(--color-sky) 100%);
+}
+
+/* Blob shapes */
+.blob {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth transitions for interactive elements */
+.soft-transition {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-lavender);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lavender-dark);
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-blush);
+  color: var(--color-text);
+}
+
+/* Soft divider */
+.soft-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-sand), transparent);
+}
+
+/* Skill bar animation */
+@keyframes skill-fill {
+  from { width: 0%; }
+}
+.animate-skill-fill {
+  animation: skill-fill 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Nav blur */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.profile-photo-soft {
+  filter: saturate(0.78) contrast(1.04) brightness(1.03);
+}
