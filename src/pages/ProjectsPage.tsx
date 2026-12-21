@@ -16,9 +16,9 @@ export default function ProjectsPage() {
   ];
 
   return (
-    <section id="projects" className="pt-32 pb-24 md:pt-40 md:pb-32 px-6 bg-slate-950 text-white min-h-screen relative overflow-hidden">
-      <div className="absolute top-40 left-10 w-72 h-72 bg-purple-600/10 blur-3xl rounded-full" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-pink-600/10 blur-3xl rounded-full" />
+    <section id="projects" className="pt-32 pb-24 md:pt-40 md:pb-32 px-6 bg-white text-slate-950 min-h-screen relative overflow-hidden">
+      <div className="absolute top-40 left-10 w-72 h-72 bg-blue-600/10 blur-3xl rounded-full" />
+      <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-600/10 blur-3xl rounded-full" />
 
       <div
         ref={ref}
@@ -28,13 +28,13 @@ export default function ProjectsPage() {
       >
         {/* En-tête de page */}
         <div className="text-center mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 border border-slate-800 px-4 py-1.5 text-xs text-slate-300 font-medium shadow-lg mb-4">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-1.5 text-xs text-slate-800 font-medium shadow-md shadow-slate-200/80 mb-4">
             Projets
           </span>
           <h2 className="font-sans text-4xl md:text-5xl font-extrabold tracking-tight">
-            Mes <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">réalisations</span>
+            Mes <span className="bg-gradient-to-r from-blue-700 to-cyan-600 bg-clip-text text-transparent">réalisations</span>
           </h2>
-          <p className="mt-4 text-slate-300 max-w-xl mx-auto">
+          <p className="mt-4 text-slate-800 max-w-xl mx-auto">
             Une sélection de projets qui reflètent ma passion pour le développement web et le design.
           </p>
         </div>
@@ -49,18 +49,18 @@ export default function ProjectsPage() {
               rel="noopener noreferrer"
               onMouseEnter={() => setHoveredId(project.id)}
               onMouseLeave={() => setHoveredId(null)}
-              className="group rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl transition-all hover:border-slate-700 hover:scale-[1.02]"
+              className="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xl shadow-slate-200/70 transition-all hover:border-slate-300 hover:scale-[1.02]"
               style={{ transitionDelay: `${index * 50}ms` }}
             >
               {/* Visuel du projet */}
-              <div className="relative h-48 bg-slate-950 border-b border-slate-800 flex items-center justify-center overflow-hidden">
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/20 to-pink-600/20 blur opacity-50" />
+              <div className="relative h-48 bg-slate-50 border-b border-slate-200 flex items-center justify-center overflow-hidden">
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 blur opacity-50" />
                 <span className={`relative z-10 text-6xl transition-transform duration-300 ${hoveredId === project.id ? 'scale-110 rotate-6' : ''}`}>
                   {project.emoji}
                 </span>
                 {/* Overlay au survol */}
-                <div className="absolute inset-0 bg-slate-950/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 flex items-center gap-2 text-sm font-medium text-white shadow-lg">
+                <div className="absolute inset-0 bg-white/85 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-4 py-2 flex items-center gap-2 text-sm font-medium text-white shadow-md shadow-slate-200/80">
                     Voir le projet <ExternalLink size={14} />
                   </div>
                 </div>
@@ -68,10 +68,10 @@ export default function ProjectsPage() {
 
               {/* Informations du projet */}
               <div className="p-6">
-                <h3 className="text-lg font-bold text-white group-hover:text-purple-400 transition-colors mb-2">
+                <h3 className="text-lg font-bold text-slate-950 group-hover:text-blue-600 transition-colors mb-2">
                   {project.title}
                 </h3>
-                <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
                   {project.description}
                 </p>
                 {/* Tags des technologies */}
@@ -79,7 +79,7 @@ export default function ProjectsPage() {
                   {project.tags.map(tag => (
                     <span
                       key={tag}
-                      className="rounded-full bg-slate-950 border border-slate-800 px-3 py-1 text-xs font-medium text-slate-300"
+                      className="rounded-full bg-slate-50 border border-slate-200 px-3 py-1 text-xs font-medium text-slate-800"
                     >
                       {tag}
                     </span>
