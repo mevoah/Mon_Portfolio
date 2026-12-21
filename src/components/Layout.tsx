@@ -4,7 +4,7 @@ import Footer from './Footer';
 
 export default function Layout() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white antialiased">
+    <div className="min-h-screen bg-white text-slate-950 antialiased">
       <Navbar />
       <main>
         <Outlet />

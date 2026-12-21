@@ -51,7 +51,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'nav-blur bg-cream/80 shadow-soft border-b border-sand/50'
+          ? 'nav-blur bg-white/90 shadow-sm shadow-slate-200 border-b border-slate-200'
           : 'bg-transparent'
       }`}
     >
@@ -59,7 +59,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo cliquable : retour à l'accueil */}
           <Link to="/" className="flex items-center gap-2 group">
-            <Logo variant="compact" tone={scrolled ? 'light' : 'dark'} className="h-10 w-auto transition-transform duration-500 group-hover:scale-105" />
+            <Logo variant="compact" tone="light" className="h-10 w-auto transition-transform duration-500 group-hover:scale-105" />
           </Link>
 
           {/* Liens desktop */}
@@ -70,8 +70,8 @@ export default function Navbar() {
                 to={link.path}
                 className={`px-4 py-2 rounded-full text-sm soft-transition ${
                   location.pathname === link.path
-                    ? 'bg-lavender/30 text-text font-medium'
-                    : 'text-text-light hover:text-text hover:bg-lavender/20'
+                    ? 'bg-slate-100 text-slate-950 font-medium'
+                    : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
                 {link.label}
@@ -79,7 +79,7 @@ export default function Navbar() {
             ))}
             <Link
               to="/contact"
-              className="ml-3 rounded-full bg-gradient-to-r from-lavender to-blush px-5 py-2 text-sm font-medium text-text soft-transition hover:shadow-soft hover:scale-105"
+              className="ml-3 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 px-5 py-2 text-sm font-medium text-white soft-transition hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105"
             >
               Me contacter
             </Link>
@@ -88,7 +88,7 @@ export default function Navbar() {
           {/* Bouton hamburger pour mobile */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden rounded-full p-2 text-text-light hover:bg-sand/50 soft-transition"
+            className="md:hidden rounded-full p-2 text-slate-700 hover:bg-slate-100 soft-transition"
             aria-label="Ouvrir le menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -98,7 +98,7 @@ export default function Navbar() {
 
       {/* Menu mobile dépliant */}
       {mobileOpen && (
-        <div className="md:hidden nav-blur bg-cream/95 border-b border-sand/50 animate-fade-up">
+        <div className="md:hidden nav-blur bg-white/95 border-b border-slate-200 animate-fade-up">
           <div className="px-6 py-4 space-y-1">
             {links.map((link) => (
               <Link
@@ -107,8 +107,8 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`block px-4 py-3 rounded-xl text-sm soft-transition ${
                   location.pathname === link.path
-                    ? 'bg-lavender/30 text-text font-medium'
-                    : 'text-text-light hover:text-text hover:bg-lavender/20'
+                    ? 'bg-slate-100 text-slate-950 font-medium'
+                    : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
                 {link.label}
