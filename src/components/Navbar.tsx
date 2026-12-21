@@ -12,6 +12,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import Logo from './Logo';
 
 export default function Navbar() {
   // Indique si l'utilisateur a scrollé de plus de 50px
@@ -58,10 +59,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo cliquable : retour à l'accueil */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-lavender to-blush transition-transform duration-500 group-hover:scale-110" />
-            <span className="font-serif text-lg font-semibold tracking-tight text-text">
-              Portfolio
-            </span>
+            <Logo variant="compact" tone={scrolled ? 'light' : 'dark'} className="h-10 w-auto transition-transform duration-500 group-hover:scale-105" />
           </Link>
 
           {/* Liens desktop */}

@@ -1,6 +1,7 @@
 /*COMPOSANT FOOTER — Footer*/
 
 import { Heart, Coffee, ChevronRight } from 'lucide-react';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Crédits à gauche */}
         <div className="flex items-center gap-2">
-          <div className="h-6 w-6 rounded-full bg-gradient-to-br from-lavender to-blush" />
+          <Logo variant="icon" className="h-6 w-6" />
           <span className="text-sm text-text-light">
             © 2026 Eric Mevoah — Fait avec{' '}
             <Heart size={12} className="inline text-blush-dark" /> et beaucoup de{' '}
