@@ -47,7 +47,7 @@ export default function HomePage() {
 
             {/* Titre principal */}
             <h1 className="font-sans text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">
-              AO ALLIANCE <br />
+              DELER <br />
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Digital Solutions
               </span>
